@@ -154,7 +154,15 @@
         } catch (e) {}
       })();
     </script>
-    <div id="root"></div>
+    <div id="root">
+      <div
+        style="min-height:100svh;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(circle at 50% 50%,#101a30 0%,#04060b 60%);color:rgba(240,236,227,0.75);font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:0.25em;text-transform:uppercase;text-align:center;"
+        role="status"
+        aria-live="polite"
+      >
+        <span>Loading website, please wait...</span>
+      </div>
+    </div>
 
     <script type="module" src="/src/main.jsx"></script>
   </body>

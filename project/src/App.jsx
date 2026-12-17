@@ -257,7 +257,15 @@ export default function App() {
       {pathname !== firstPath && <div key={pathname} className="route-wipe" aria-hidden="true" />}
 
       <div id="page">
-      <Suspense fallback={<div className="min-h-screen bg-cinema-black" />}>
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-cinema-black grid place-items-center px-6">
+            <p className="font-mono text-xs uppercase tracking-cinematic text-cinema-muted animate-pulse" role="status" aria-live="polite">
+              Loading website, please wait...
+            </p>
+          </div>
+        }
+      >
         <Routes>
           <Route path="/" element={<Home content={content} />} />
           <Route path="/production" element={<ServicePage customSlug="bros-production" />} />

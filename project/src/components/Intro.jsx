@@ -12,6 +12,7 @@ const shouldPlay = () => {
 /** Logo assembles → pulls back → flies past the viewer while an iris opens onto the site. */
 export default function Intro() {
   const [show, setShow] = useState(shouldPlay)
+  const [waiting, setWaiting] = useState(true)
   const root = useRef(null)
   const tl = useRef(null)
 
@@ -36,14 +37,18 @@ export default function Intro() {
         .to(q('.i-logo'), { scale: 26, duration: 0.9, ease: 'expo.in' }, 1.7)
         .to(q('.i-logo'), { autoAlpha: 0, duration: 0.25 }, 2.32)
         .to(q('.intro-bg'), { '--hole': '90vmax', duration: 0.85, ease: 'power3.inOut' }, 1.9)
-        .to(q('.i-skip'), { autoAlpha: 0, duration: 0.2 }, 1.8)
+        .to(q('.i-ui'), { autoAlpha: 0, duration: 0.2 }, 1.8)
     }, root)
 
     // Start once the logo is decoded (never wait more than 700ms).
     Promise.race([
       Promise.all([camera, wordmark].map((src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}) })),
       new Promise((r) => setTimeout(r, 700)),
-    ]).then(() => !cancelled && tl.current.play())
+    ]).then(() => {
+      if (cancelled) return
+      setWaiting(false)
+      if (tl.current.time() < 1.9) tl.current.play()
+    })
 
     const onKey = (e) => e.key === 'Escape' && skip()
     window.addEventListener('keydown', onKey)
@@ -72,9 +77,15 @@ export default function Intro() {
           </div>
         </div>
       </div>
-      <button onClick={skip} className="i-skip absolute bottom-6 right-6 rounded-full border border-white/25 px-5 py-2.5 font-mono text-xs uppercase tracking-cinematic text-white/70 hover:text-white">
-        Skip intro
-      </button>
+      <div className="i-ui absolute inset-x-6 bottom-6 flex flex-wrap items-center justify-between gap-4">
+        <p className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-cinematic text-white/75" role="status" aria-live="polite">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#4a8ce8] animate-pulse" aria-hidden="true" />
+          <span>{waiting ? 'Loading website, please wait...' : 'Please wait...'}</span>
+        </p>
+        <button onClick={skip} className="ml-auto rounded-full border border-white/25 px-5 py-2.5 font-mono text-xs uppercase tracking-cinematic text-white/70 hover:text-white">
+          Skip intro
+        </button>
+      </div>
     </div>
   )
 }
