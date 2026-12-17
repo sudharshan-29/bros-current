@@ -1,0 +1,16 @@
+BROS COMPANIES - REDESIGN
+
+1) JUST LOOK AT IT (same as the preview)
+   Unzip everything first, then double-click  website/index.html
+   Uses the built-in content. Internet is needed for fonts and YouTube videos.
+   This copy is for viewing only - do not upload it as your live site.
+
+2) EDIT OR PUBLISH IT (project folder, needs Node.js)
+   cd project
+   npm install
+   npm run dev       -> open the link it prints
+   npm run build     -> upload the "dist" folder to your host
+   This version loads your live Sanity CMS content, so it can differ from
+   the preview wherever the CMS has different text, photos or team members.
+
+Note: several large .png/.jpg images were converted to smaller .webp files.
